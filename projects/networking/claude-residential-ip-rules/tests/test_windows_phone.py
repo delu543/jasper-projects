@@ -53,7 +53,7 @@ class WindowsPhoneTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             home=Path(t);o={'port':19111};path=home/'.claude/settings.json'
             self.assertFalse(clients.check_code(o,home))
-            env=clients.proxy_env(o);env['OTHER']='preserved'
+            env=clients.proxy_env(o,home);env['OTHER']='preserved'
             manage.save(path,manage.dump({'env':env}))
             self.assertTrue(clients.check_code(o,home))
             env['NO_PROXY']='*';manage.save(path,manage.dump({'env':env}))

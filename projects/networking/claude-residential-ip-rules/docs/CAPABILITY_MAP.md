@@ -1,5 +1,7 @@
 # 功能与变更边界
 
+macOS Desktop 和原生 Claude Code 可选用[专用 HTTPS 本机解析、核验及回滚](LOCAL-DNS.md)。
+
 ## 2026-11-14 微软 / Outlook 注册分流
 
 - changed：公共域名表追加 13 个微软、Outlook 和验证码后缀；桌面/Mihomo 固定规则与代理 DNS 共用用户本地选择的节点及解析器，不包含维护者个人节点参数。

@@ -4,6 +4,8 @@
 
 入口：[完整通用提示词](docs/UNIVERSAL-PROMPT.md) · [通用实施流程](docs/UNIVERSAL.md) · [DNS / WebRTC](docs/LEAK-PROTECTION.md)。这里只发布策略与工具，不提供节点、凭据，不保证账号不被停用。
 
+已配置固定节点的 Mac 可选用[macOS Claude 专用 HTTPS 本机解析](docs/LOCAL-DNS.md)，配套提供[可安装的 Codex Skill](skills/claude-residential-dns/SKILL.md)。
+
 当前维护位置是 [`delu543/jasper-projects` 的本目录](https://github.com/delu543/jasper-projects/tree/main/projects/networking/claude-residential-ip-rules)，所有下方命令均在本目录执行。[获取最新版](../../../docs/getting-started.md#claude-residential-ip-rules) · [已有配置如何安全更新](docs/MAINTENANCE.md)。旧独立仓库与 `history/*` 分支仅用于追溯，不是更新通道。
 
 ## 分流原则

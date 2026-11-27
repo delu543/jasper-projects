@@ -1,0 +1,4 @@
+interface:
+  display_name: "Claude 专用 DNS"
+  short_description: "验证并配置 macOS Claude 专用 HTTPS 的本机解析与固定出口"
+  default_prompt: "用 $claude-residential-dns 检查当前 Claude 专用 DNS 和出口，并按我的授权验证、启用或回滚。"

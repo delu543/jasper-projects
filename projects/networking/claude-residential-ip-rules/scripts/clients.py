@@ -9,20 +9,43 @@ import sys
 from manage import ROOT, read, save, dump, digest, preflight
 from platform_support import require_platform, process_inventory
 
-def proxy_env(o):
+def proxy_env(o, home=None):
+    home = home or Path.home()
+    service = home / 'Library/Application Support/ClaudeResidentialDNS'
+    receipt = service / 'clients.json'
+    if sys.platform == 'darwin' and receipt.is_file():
+        transaction = read(receipt)
+        phase = transaction['phase']
+        if phase not in ('active', 'restored'):
+            raise ValueError('Finish or roll back the local DNS client transaction first')
+        if phase == 'active':
+            config = read(service / 'config.json')
+            if config['upstream'] != o['port']:
+                raise ValueError('Existing local DNS installation uses a different dedicated upstream')
+            endpoint = 'http://127.0.0.1:' + str(config['listen'])
+            cli = home / '.claude/settings.json'
+            records = [r for r in transaction['files'] if r['nested'] and Path(r['path']) == cli]
+            if len(records) != 1:
+                raise ValueError('Active DNS receipt has no matching CLI configuration')
+            expected = records[0]['after']
+            env = read(cli)['env']
+            if (any(expected.get(k) != endpoint for k in ('HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy'))
+                    or any(env.get(k) != v for k, v in expected.items())):
+                raise ValueError('Local DNS client configuration changed; review before continuing')
+            return dict(expected)
     url = f"http://127.0.0.1:{o['port']}"
     return {k: url for k in ('HTTP_PROXY', 'HTTPS_PROXY', 'http_proxy', 'https_proxy')} | {'NO_PROXY': '', 'no_proxy': ''}
 
 def check_code(o, home):
     path = home / '.claude/settings.json'
     env = read(path).get('env', {}) if path.is_file() else {}
-    return isinstance(env, dict) and all(env.get(k) == v for k,v in proxy_env(o).items())
+    return isinstance(env, dict) and all(env.get(k) == v for k,v in proxy_env(o, home).items())
 
 def targets(o, home, code_only=False):
     if code_only:
         code = home / ".claude/settings.json"
         c = read(code) if code.exists() else {}
-        c["env"] = {**c.get("env", {}), **proxy_env(o)}
+        c["env"] = {**c.get("env", {}), **proxy_env(o, home)}
         return [(code, c)]
     lib = home / 'Library/Application Support/Claude-3p/configLibrary'
     meta = read(lib / '_meta.json')
@@ -33,11 +56,12 @@ def targets(o, home, code_only=False):
     d = read(desktop)
     if not isinstance(d, dict):
         raise ValueError('Unknown desktop configuration format')
-    d['egressProxyUrl'] = f"http://127.0.0.1:{o['port']}"
+    env = proxy_env(o, home)
+    d['egressProxyUrl'] = env.get('HTTPS_PROXY') or env['https_proxy']
     d.pop('egressProxyPacUrl', None)
     code = home / '.claude/settings.json'
     c = read(code) if code.exists() else {}
-    c['env'] = {**c.get('env', {}), **proxy_env(o)}
+    c['env'] = {**c.get('env', {}), **proxy_env(o, home)}
     return [(desktop, d), (code, c)]
 
 def main():

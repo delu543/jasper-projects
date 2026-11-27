@@ -9,6 +9,8 @@
 
 ## macOS Claude Desktop
 
+已配置固定入口的用户可为 Desktop 和原生 Code 启用[专用 HTTPS 本机解析](LOCAL-DNS.md)。该入口保留 CLI 已有的回环例外，维护工具会识别启用回执。
+
 本例源机器使用 `Claude-3p/configLibrary/_meta.json` 的 appliedId 指向本地配置，支持 `egressProxyUrl` 与 `egressProxyPacUrl`。`clients.py` 仅对**已存在且可解析**的这一结构进行适配：固定 `egressProxyUrl` 到本机专用端口（从私有设置读取），移除覆盖它的PAC，保留其余键。需用户正常退出，写入后正常打开并看实际代理日志/连接；不复制作者的配置、会话或凭据。
 
 不是所有官方 Claude Desktop 构建都使用这套结构。找不到时工具停止而非创建猜测文件。让 Codex 根据已安装客户端的官方说明查找支持的企业代理设置；仅 Electron `--proxy-server` 不能保证主进程/更新器也受控。未知构建在完成验证前不得标为兼容。本仓库的主配置能通过已知进程规则兜住 Clash 运行时捕获到的连接，但不等于退出 Clash 后的独立防火墙。
