@@ -145,7 +145,7 @@
 5. 轮询 `GET http://127.0.0.1:2022/api/channels/status`，直到 `data.available` 为 `true`。请求加 `curl --noproxy '*'`。
 6. 对每个 `https://weixin.qq.com/sph/<id>`：先 `parse_sph`，再 `create_by_url`，然后轮询 `download_task/list?task_id=` 直到状态为 `5`。有非 0 的 `decodeKey` 时调用 `/api/channels/decrypt`。
 7. 用文件头确认第 4 到第 8 字节是 `ftyp`，再用 `ffprobe` 读出大于 0 的时长。
-8. `stop` 结束进程。进程自己只会关闭系统代理；脚本随后按 `proxy_backup.txt` 恢复。
+8. `stop` 只结束这次安装写在 `wx_video_download.pid` 里的进程，并且先核对它的可执行文件就是 `~/tools/wx_channels_download/wx_video_download`、用户 id 与当前用户一致。其他目录里同名的进程不会被结束。进程自己只会关闭系统代理；脚本随后按 `proxy_backup.txt` 恢复。
 9. 不再使用时：在安装目录执行 `./wx_video_download uninstall`，再删除安装目录。
 
 脚本把这些步骤收成五个子命令：
@@ -159,7 +159,7 @@ python3 scripts/channels_video.py stop
 python3 scripts/channels_video.py uninstall
 ```
 
-`install` 按 `uname -m` 选择 `arm64` 或 `x86_64` 压缩包，解压到 `~/tools/wx_channels_download`，并把 `download.dir` 改成绝对路径。默认是 `~/Downloads/WeChatChannels`。`start` 发现微信进程（`WeChat`、`Weixin`、`微信` 或 `WeChatAppEx`）时直接拒绝；只有显式加上 `--force` 才继续，并且仍然会打印上面那句原因。`download` 把文件改名为 `<作者>_<简介>.mp4`，路径分隔符和 `<>:"/\|?*` 会换成下划线。同名文件会加上 `_2`、`_3`。
+`install` 按 `uname -m` 选择 `arm64` 或 `x86_64` 压缩包，解压到 `~/tools/wx_channels_download`，并把 `download.dir` 改成绝对路径。默认是 `~/Downloads/WeChatChannels`。`start` 发现微信进程（`WeChat`、`Weixin`、`微信` 或 `WeChatAppEx`）时直接拒绝；只有显式加上 `--force` 才继续，并且仍然会打印上面那句原因。它只阅读这次启动新写入的日志，旧日志里的「微信仍在运行」不会再次把进程停掉。`2022` 或 `2023` 已有其他程序监听时，`start` 会停下来，不会去结束那个进程。`download` 把文件改名为 `<作者>_<简介>.mp4`，路径分隔符和 `<>:"/\|?*` 会换成下划线。整段文件名按 UTF-8 限制在 255 字节以内，并留出 `_9999` 给重名。同名文件会加上 `_2`、`_3`。
 
 `python3 scripts/channels_video.py self-check` 只检查分享链接、解析字段、校验和行和代理恢复命令，不联网，也不启动代理。
 

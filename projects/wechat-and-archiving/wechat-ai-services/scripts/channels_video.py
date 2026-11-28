@@ -49,6 +49,8 @@ TASK_FINISHED = 5
 TASK_FAILED = 6
 TASK_CANCELLED = 7
 TERMINAL_STATUSES = {TASK_FINISHED, TASK_FAILED, TASK_CANCELLED}
+NAME_MAX_BYTES = 255
+COLLISION_RESERVE = '_9999'
 
 
 def install_dir() -> Path:
@@ -329,6 +331,100 @@ def restore_proxy_backup() -> None:
     print('已按备份恢复系统代理。')
 
 
+def startup_log_text(data: bytes, offset: int) -> str:
+    if offset < 0:
+        offset = 0
+    return data[offset:].decode('utf-8', errors='replace')
+
+
+def local_port_open(port: int) -> bool:
+    try:
+        with socket.create_connection(('127.0.0.1', port), timeout=0.4):
+            return True
+    except OSError:
+        return False
+
+
+def recorded_pid() -> int | None:
+    path = pid_path()
+    if not path.is_file():
+        return None
+    raw = path.read_text(encoding='utf-8').strip()
+    if not raw.isdigit():
+        return None
+    pid = int(raw)
+    return pid if pid > 0 else None
+
+
+def exe_from_lsof(text: str) -> str:
+    names = [line[1:] for line in text.splitlines() if line.startswith('n') and len(line) > 1]
+    return names[-1] if names else ''
+
+
+def worker_belongs_to_install(uid: int | None, executable: str | None, expected_uid: int, expected_exe: Path) -> bool:
+    if uid != expected_uid or not executable:
+        return False
+    try:
+        return Path(executable).resolve() == expected_exe.resolve()
+    except OSError:
+        return Path(executable) == expected_exe
+
+
+def read_worker(pid: int) -> tuple[int | None, str | None]:
+    proc = Path('/proc') / str(pid)
+    if proc.is_dir():
+        exe = None
+        uid = None
+        try:
+            exe = os.readlink(proc / 'exe')
+        except OSError:
+            exe = None
+        try:
+            for line in (proc / 'status').read_text(encoding='utf-8', errors='replace').splitlines():
+                if line.startswith('Uid:'):
+                    uid = int(line.split()[1])
+                    break
+        except (OSError, ValueError, IndexError):
+            uid = None
+        return uid, exe
+    uid_run = subprocess.run(
+        ['ps', '-p', str(pid), '-o', 'uid='],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    uid = None
+    if uid_run.returncode == 0 and uid_run.stdout.strip().isdigit():
+        uid = int(uid_run.stdout.strip())
+    lsof = subprocess.run(
+        ['lsof', '-a', '-p', str(pid), '-d', 'txt', '-Fn'],
+        text=True,
+        capture_output=True,
+        check=False,
+    )
+    exe = exe_from_lsof(lsof.stdout) if lsof.returncode == 0 else ''
+    return uid, exe or None
+
+
+def owned_worker_pid() -> int | None:
+    pid = recorded_pid()
+    if pid is None:
+        return None
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return None
+    uid, exe = read_worker(pid)
+    if worker_belongs_to_install(uid, exe, os.getuid(), binary_path()):
+        return pid
+    return None
+
+
+def clear_pid_file() -> None:
+    if pid_path().is_file():
+        pid_path().unlink()
+
+
 def wechat_running() -> bool:
     patterns = ('WeChat', 'Weixin', '微信')
     for name in patterns:
@@ -392,24 +488,31 @@ def cmd_start(args: argparse.Namespace) -> None:
         if not args.force:
             raise SystemExit(message)
         print(message)
-    if tool_pids():
-        raise SystemExit('wx_video_download 已经在运行。')
+    if owned_worker_pid() is not None:
+        raise SystemExit('这次安装的 wx_video_download 已在运行。')
+    if local_port_open(2022) or local_port_open(2023):
+        raise SystemExit('127.0.0.1:2022 或 2023 已有程序监听。这次安装不会结束那个进程。')
     write_proxy_backup()
-    log_handle = log_path().open('ab')
-    process = subprocess.Popen(
-        [str(binary)],
-        cwd=str(install_dir()),
-        stdout=log_handle,
-        stderr=subprocess.STDOUT,
-        start_new_session=True,
-    )
+    log_file = log_path()
+    log_offset = log_file.stat().st_size if log_file.is_file() else 0
+    log_handle = log_file.open('ab')
+    try:
+        process = subprocess.Popen(
+            [str(binary)],
+            cwd=str(install_dir()),
+            stdout=log_handle,
+            stderr=subprocess.STDOUT,
+            start_new_session=True,
+        )
+    finally:
+        log_handle.close()
     pid_path().write_text(str(process.pid) + '\n', encoding='utf-8')
     print('已启动 pid ' + str(process.pid) + '，日志 ' + str(log_path()))
     try:
         wait_for_api(args.api_timeout)
-        log_text = log_path().read_text(encoding='utf-8', errors='replace') if log_path().is_file() else ''
-        if '微信仍在运行' in log_text:
-            raise SystemExit('日志里出现「微信仍在运行」。先完全退出微信，再重新 start。')
+        fresh = startup_log_text(log_file.read_bytes(), log_offset) if log_file.is_file() else ''
+        if '微信仍在运行' in fresh:
+            raise SystemExit('这次启动的日志里出现「微信仍在运行」。先完全退出微信，再重新 start。')
     except SystemExit:
         stop_tool()
         if backup_path().is_file():
@@ -419,51 +522,51 @@ def cmd_start(args: argparse.Namespace) -> None:
     print('系统代理会指向 127.0.0.1:2023。用完后执行 stop，从备份恢复原来的代理。')
 
 
-def tool_pids() -> list[int]:
-    found = subprocess.run(
-        ['pgrep', '-x', BINARY_NAME],
-        text=True,
-        capture_output=True,
-        check=False,
-    )
-    pids = []
-    for raw in found.stdout.split():
-        if raw.isdigit():
-            pids.append(int(raw))
-    return pids
+def process_alive(pid: int) -> bool:
+    try:
+        os.kill(pid, 0)
+    except OSError:
+        return False
+    return True
 
 
 def stop_tool() -> None:
-    pids = set(tool_pids())
-    if pid_path().is_file():
-        raw = pid_path().read_text(encoding='utf-8').strip()
-        if raw.isdigit():
-            pids.add(int(raw))
-    for pid in pids:
-        try:
-            os.kill(pid, 15)
-        except OSError:
-            pass
+    """Signal only the pid recorded for this install, after checking its binary and uid."""
+    recorded = recorded_pid()
+    pid = owned_worker_pid()
+    if pid is None:
+        if recorded is not None:
+            print('记录的 pid ' + str(recorded) + ' 不是这次安装的 wx_video_download，没有向它发信号。')
+        clear_pid_file()
+        return
+    try:
+        os.kill(pid, 15)
+    except OSError:
+        clear_pid_file()
+        return
     deadline = time.time() + 20
-    while time.time() < deadline and tool_pids():
+    while time.time() < deadline and process_alive(pid):
         time.sleep(0.5)
-    for pid in tool_pids():
-        try:
-            os.kill(pid, 9)
-        except OSError:
-            pass
-    if pid_path().is_file():
-        pid_path().unlink()
+    if process_alive(pid):
+        uid, exe = read_worker(pid)
+        if worker_belongs_to_install(uid, exe, os.getuid(), binary_path()):
+            try:
+                os.kill(pid, 9)
+            except OSError:
+                pass
+    clear_pid_file()
 
 
 def cmd_stop(_args: argparse.Namespace) -> None:
     require_darwin('stop')
+    had_worker = owned_worker_pid() is not None
     stop_tool()
-    deadline = time.time() + 5
-    while time.time() < deadline and tool_pids():
-        time.sleep(0.2)
-    restore_proxy_backup()
-    print('已停止 wx_video_download。它自己只会关闭系统代理，原来的上游代理已从备份写回。')
+    if backup_path().is_file():
+        restore_proxy_backup()
+    else:
+        print('没有代理备份，没有改系统代理。')
+    if had_worker:
+        print('已停止这次安装的 wx_video_download。它自己只会关闭系统代理，原来的上游代理已从备份写回。')
 
 
 def sph_id(url: str) -> str:
@@ -525,29 +628,47 @@ def decode_key_value(raw: str) -> int:
     return int(text)
 
 
+def limit_utf8(text: str, max_bytes: int) -> str:
+    if max_bytes <= 0:
+        return ''
+    raw = text.encode('utf-8')
+    if len(raw) <= max_bytes:
+        return text
+    return raw[:max_bytes].decode('utf-8', errors='ignore').rstrip(' ._')
+
+
+def fit_filename(stem: str, marker: str, ext: str) -> str:
+    budget = NAME_MAX_BYTES - len((marker + ext).encode('utf-8'))
+    fitted = limit_utf8(stem, budget)
+    if not fitted:
+        fitted = limit_utf8('sph', budget) or 'sph'
+    return fitted + marker + ext
+
+
 def sanitize_component(value: str) -> str:
     cleaned = re.sub(r'[\x00-\x1f<>:"/\\|?*]+', '_', value).strip(' ._')
     cleaned = re.sub(r'\s+', ' ', cleaned)
-    cleaned = cleaned.replace(' ', '_')
-    return cleaned[:80]
+    return cleaned.replace(' ', '_')
 
 
 def output_filename(author: str, description: str, sph: str) -> str:
     parts = [sanitize_component(author), sanitize_component(description)]
     parts = [part for part in parts if part]
     stem = '_'.join(parts) if parts else sph
-    return stem + '.mp4'
+    # Leave room for a collision suffix such as _9999 before .mp4.
+    budget = NAME_MAX_BYTES - len('.mp4'.encode('utf-8')) - len(COLLISION_RESERVE.encode('utf-8'))
+    return limit_utf8(stem, budget) + '.mp4'
 
 
 def unique_path(directory: Path, filename: str) -> Path:
-    candidate = directory / filename
+    ext = '.mp4' if filename.endswith('.mp4') else Path(filename).suffix
+    stem = filename[:-len(ext)] if ext else filename
+    candidate = directory / fit_filename(stem, '', ext)
     if not candidate.exists():
         return candidate
-    stem = candidate.stem
-    suffix = candidate.suffix
     index = 2
     while True:
-        nxt = directory / (stem + '_' + str(index) + suffix)
+        nxt = directory / fit_filename(stem, '_' + str(index), ext)
         if not nxt.exists():
             return nxt
         index += 1
@@ -758,7 +879,7 @@ def cmd_uninstall(args: argparse.Namespace) -> None:
     require_darwin('uninstall')
     dest = install_dir()
     binary = binary_path()
-    if tool_pids() or pid_path().is_file():
+    if owned_worker_pid() is not None or pid_path().is_file():
         stop_tool()
         if backup_path().is_file():
             restore_proxy_backup()
@@ -813,6 +934,19 @@ def self_check() -> None:
     assert media['author'] == '作者 A'
     assert decode_key_value(media['decode_key']) == 12345
     assert output_filename(media['author'], media['description'], 'abc') == '作者_A_说明_第一行.mp4'
+    long_name = output_filename('作者名字较长' * 30, '描' * 80, 'abc')
+    assert len(long_name.encode('utf-8')) <= NAME_MAX_BYTES
+    assert len((long_name[:-4] + COLLISION_RESERVE + '.mp4').encode('utf-8')) <= NAME_MAX_BYTES
+    assert long_name.endswith('.mp4')
+    old = '旧日志 微信仍在运行\n'.encode('utf-8')
+    fresh = startup_log_text(old + '新日志 启动完成\n'.encode('utf-8'), len(old))
+    assert '微信仍在运行' not in fresh
+    assert '启动完成' in fresh
+    install_exe = Path('/tmp/wx_channels_download/wx_video_download')
+    assert worker_belongs_to_install(1000, str(install_exe), 1000, install_exe)
+    assert not worker_belongs_to_install(1000, '/other/wx_video_download', 1000, install_exe)
+    assert not worker_belongs_to_install(1001, str(install_exe), 1000, install_exe)
+    assert exe_from_lsof('p10\nftxt\nn' + str(install_exe) + '\n') == str(install_exe)
     anonymous = {'data': {'authorInfo': {'nickname': '甲'}, 'feedInfo': {'description': '乙', 'coverUrl': 'https://example.invalid/c.jpg'}}}
     assert media_from_profile(anonymous)['video_url'] == ''
     shared = {'data': {'authorInfo': {'nickname': '甲'}, 'feedInfo': {'description': '乙', 'videoUrl': 'https://example.invalid/v.mp4'}}}
