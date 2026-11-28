@@ -27,6 +27,7 @@ The Mac WeChat DB scan/export toolchain lives in [wechat-local-export/](wechat-l
 | 添加公众号、管理订阅 | `articles-subscribe` | 保存种子与范围，复用同一份文章库 |
 | 账号回放或课程合集 | `replay-word` / `courses-word` | 断点转写、完整 Word；课程保留讲义 |
 | 链接或本地媒体转音频 | `media-mp3` | 时长和完整解码核验后的 MP3 |
+| 已打开的视频号分享链接保存为 MP4 | [scripts/channels_video.py](scripts/channels_video.py) | 见 [视频号视频下载](docs/channels-video-download.md)。单独授权证书和系统代理 |
 
 ## 从这里开始
 
@@ -74,4 +75,4 @@ python3 wechat_ai.py doctor articles
 
 只处理用户有权访问的本机数据。扫描与导出不上传聊天内容，不操作微信界面，不修改官方微信应用和它的实时数据库。密钥不进入命令行、环境变量、日志或本仓库。聊天初始化、私有快照、临时代理、发送消息和模型下载各自单独授权，不互相继承。账号、消息、媒体、数据库和交付文件留在本机。
 
-[Skills 导航](skills/README.md) · [统一执行约定](skills/COMMON.md) · [融合与旧数据迁移](docs/INTEGRATION.md) · [许可范围](docs/LICENSE_SCOPE.md) · [来源](docs/SOURCES.md)
+[Skills 导航](skills/README.md) · [统一执行约定](skills/COMMON.md) · [视频号视频下载](docs/channels-video-download.md) · [融合与旧数据迁移](docs/INTEGRATION.md) · [许可范围](docs/LICENSE_SCOPE.md) · [来源](docs/SOURCES.md)
