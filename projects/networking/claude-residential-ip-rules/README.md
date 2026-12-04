@@ -21,6 +21,8 @@
 
 注册登录域名来自公共 [policy.json](src/policy.json)：`live.com`、`live.net`、`microsoft.com`、`microsoftonline.com`、`msauth.net`、`msftauth.net`、`msauthimages.net`、`outlook.com`、`hotmail.com`、`office.com`、`office.net`、`arkoselabs.com`、`funcaptcha.com`。Mihomo 将它们的域名规则及 DNS 一起绑定到用户自己的固定节点；不预填作者的出口 IP、节点或订阅。共享域名的其他微软服务也会使用该路线和流量。既有安装按 [增量维护步骤](docs/MAINTENANCE.md#微软outlook-注册域名增量2026-11-14) 更新，拉取源码本身不会改变设备网络。
 
+有固定出口要求时，可为已配置的桌面 Clash Verge 加上[订阅更新出口校验](docs/EGRESS-ADMISSION.md)。只有目标用户批准的节点和两处公网回显均通过时，才放行受管 Claude 连接。普通节点池和优先地区沿用本机设置。
+
 ## 当前能自动到哪一步
 
 | 实际客户端/设备 | 生成与配置路径 | 实机边界 |

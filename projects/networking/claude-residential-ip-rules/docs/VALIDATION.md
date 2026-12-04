@@ -108,3 +108,11 @@ Changed Existing Capabilities：Windows 检查由路由/联网扩展为所选组
 - 未在当前电脑安装新软件或修改网络；没有增加Windows/iPhone实机验收结果。自动补齐由目标本地Codex按授权执行，doctor仍为只读检查。
 
 Changed Existing Capabilities：准备清单成为实施前置步骤，提示词明确自动补齐与持续执行；无代码改动或功能删除。
+
+## 固定出口刷新保护
+
+`python -m unittest discover -s tests` 覆盖传输指纹、保留规则优先级、脚本抛错后的覆写、校验等待、出口不符或超时、已建立连接的关闭、恢复及部分写入失败时回退。Node 测试覆盖可选的公网 STUN 匹配器。已有 Mihomo 集成测试继续覆盖普通节点地区切换、专线失败、国内直连和热加载。
+
+本次在 macOS 的临时 Verge 目录用两份真实订阅缓存跑通了新版 `prepare → rehearse → apply → verify → rollback`。隔离内核实测了受保护的域名和专用入口、另一路普通 HTTPS、删除固定节点、恢复，以及回滚文件的摘要。未重载日常使用的 Clash。该测试不含真实 GUI 自动刷新事件、Windows 登录启动、手机、登录后的模型调用或语音。
+
+其他设备可先用 `python scripts/egress_setup.py rehearse` 复验本机准备的候选。记录缓存来源和下载状态，私有凭据以及出口 IP 只保存在本机。

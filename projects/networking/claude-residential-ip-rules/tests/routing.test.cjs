@@ -182,3 +182,13 @@ test('known Claude domain UDP denied even with domain-only scope; unrelated list
   o.fixedNode=c.proxies[0];o.ordinaryProviders={};c.listeners[0].proxy='old-policy';
   assert.throws(()=>build(c,o),/depends on/);
 });
+
+test('optional public STUN protection precedes general routes and preserves private destinations', () => {
+  const {c,o}=fixture();
+  const before=build(c,o).rules;
+  const after=build(c,{...o,publicStunGuard:true}).rules;
+  assert.deepEqual(after.slice(1),before);
+  for (const term of ['DOMAIN-KEYWORD,stun','DST-PORT,19302-19309','NOT,((GEOSITE,PRIVATE))','NOT,((GEOIP,private,no-resolve))']) {
+    assert.ok(after[0].includes(term));
+  }
+});

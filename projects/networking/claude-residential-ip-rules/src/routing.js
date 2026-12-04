@@ -49,7 +49,11 @@ function build(config, o) {
   const claudeDomains = [...new Set([...policy.claudeDomains, ...(o.extraClaudeDomains || [])])];
   const openaiDomains = policy.openaiDomains;
   const hosts = '(OR,(' + openaiDomains.map(d => `(DOMAIN-SUFFIX,${d})`).join(',') + '))';
+  // Public STUN can use a different UDP egress from HTTPS. Preserve LAN discovery.
+  const stun = '(OR,((DOMAIN-KEYWORD,stun),(DST-PORT,3478),(DST-PORT,5349),(DST-PORT,19302-19309)))';
+  const publicStun = `AND,(${stun},(NOT,((GEOSITE,PRIVATE))),(NOT,((GEOIP,private,no-resolve)))),REJECT`;
   config.rules = [
+    ...(o.publicStunGuard === true ? [publicStun] : []),
     ...(o.rejectAllUdp === true ? ['NETWORK,udp,REJECT'] : []),
     ...claudeDomains.map(d => `AND,((NETWORK,udp),(DOMAIN-SUFFIX,${d})),REJECT`),
     ...(cp ? [`AND,((NETWORK,udp),(PROCESS-PATH-REGEX,${cp})),REJECT`,

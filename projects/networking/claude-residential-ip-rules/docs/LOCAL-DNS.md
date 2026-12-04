@@ -4,6 +4,8 @@
 
 如需在本地 Codex 中直接调用，将本项目的 `skills/claude-residential-dns/` 复制到个人技能目录 `~/.codex/skills/claude-residential-dns/`，已有同名技能时先比较版本并保留自定义内容。新会话中可用 `$claude-residential-dns` 请求检查。只安装 Skill 会增加操作说明，实际网络切换发生在下文的 `activate` 步骤。
 
+已有固定分流并需要订阅刷新时持续检查公网出口，请先读[固定出口校验](EGRESS-ADMISSION.md)。下面的原 DNS 前置服务也可独立使用。
+
 ## 适用条件
 
 - macOS 用户图形会话、Python 3.9 或以上、系统 Ruby、launchctl 和 lsof 可用。使用路径稳定的 Python，服务在该用户登录时启动。

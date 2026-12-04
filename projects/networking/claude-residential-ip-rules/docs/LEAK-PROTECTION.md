@@ -89,3 +89,7 @@ Chrome 使用 WebRtcIPHandling；Edge 使用 WebRtcLocalhostIpHandling，后者�
 - [Mihomo DNS](https://wiki.metacubex.one/en/config/dns/)
 
 以上借鉴公开接口说明，没有复制第三方软件或整套规则库。以目标机实际版本和测试为准。
+
+## 公网 STUN 的选择
+
+使用 Mihomo 生成新候选时，若希望阻止常见公网 STUN/TURN 探测，可在本机通用清单的 `privacy` 中设置 `publicStunGuard: true` 和 `stunImpactAccepted: true`。它优先拒绝名称含 stun 的目的主机和常见服务端口，并排除已识别的私网目的地。阻断这些端口可能影响音视频和其他共用端口的服务，须以真实通话和浏览器 STUN 测试验收。其他端口或加密中继仍需独立检查。已有分流在固定出口校验流程中沿用本机已选策略。

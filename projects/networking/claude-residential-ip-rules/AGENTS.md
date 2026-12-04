@@ -2,6 +2,8 @@
 
 用户要求 Claude 专用 HTTPS 本机解析时，使用 skills/claude-residential-dns/SKILL.md 和 docs/LOCAL-DNS.md，先测隔离入口再切客户端。此适配仅限已识别的 macOS 环境，保留原网络模式与本地服务。
 
+用户要求更新前校验或出口不符即断连时，先读 docs/EGRESS-ADMISSION.md。检查现有同类服务，已启用先核验；已有可用分流直接基于现网生成增量候选。未知固定 IP 不自动认领。
+
 ## 通用候选与兼容入口
 
 - 新安装使用schema2多来源角色模型，不要求两份订阅或住宅节点。universal候选目录与manage/windows_setup安装计划目录分开；Verge绑定当前baseUid，无需切订阅卡。候选通过后继续获准部署，不只输出计划。其他App用正式导入，不猜内部库。

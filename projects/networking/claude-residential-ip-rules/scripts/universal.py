@@ -237,6 +237,8 @@ def context(path):
     if sha(raw)!=b.get('sha256'): raise ValueError('Baseline changed; re-inspect before preparing')
     texts['baselineFile']=raw.decode('utf-8-sig');hashes[str(bp)]=sha(raw)
     privacy=o['privacy'];webrtc=privacy.get('webRTC')
+    if privacy.get('publicStunGuard') is True and (ad['format']!='mihomo' or privacy.get('stunImpactAccepted') is not True):
+        raise ValueError('Public STUN blocking requires a Mihomo adapter and acceptance of possible call impact')
     allowed=['browser-policy','reject-udp'] if t['platform'] not in MOBILE else ['reject-udp']
     if t['adapter'] in ('shadowrocket','surge'): allowed+=['client-stun']
     if webrtc not in allowed: raise ValueError('Choose an available WebRTC method; desktop policies cannot protect mobile browsers')
@@ -282,7 +284,7 @@ def mihomo_options(o,fixed,normal,base):
          'claudePaths':o.get('claudePaths',[]),'codexPaths':o.get('codexPaths',[]),'scope':t['scope'],
          'proxyServerNameservers':p['bootstrapResolvers'],'defaultNameservers':p['bootstrapResolvers'],
          'directResolvers':p['directResolvers'],'proxiedResolvers':p['proxiedResolvers'],
-         'rejectAllUdp':p['webRTC']=='reject-udp', **o['policy']}
+         'rejectAllUdp':p['webRTC']=='reject-udp', **o['policy'], 'publicStunGuard':p.get('publicStunGuard') is True}
     # Match original labels, not source IDs; use a RE2-compatible exact alias set.
     escape=lambda s: re.sub(r'([\\.*+?()\[\]{}^$|])', r'\\\1', s)
     opt['ordinaryPreferredFilter']='^(?:'+'|'.join(escape(n) for n in preferred_names)+')$' if preferred_names else 'a^'
@@ -389,7 +391,7 @@ def main():
     a=p.parse_args()
     if hasattr(sys.stdout,'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
     try:
-        if a.action=='capabilities': r={'adapters':ADAPTERS,'arbitraryClientSupport':False,'nativeMobileVerified':False,'automaticPermission':False}
+        if a.action=='capabilities': r={'adapters':ADAPTERS,'fixedEgressAdmission':{'entry':'scripts/egress_setup.py','adapter':'clash-verge','platforms':['macos','windows'],'nativeWindowsVerified':False,'mobileRuntime':False},'arbitraryClientSupport':False,'nativeMobileVerified':False,'automaticPermission':False}
         elif a.action=='discover':
             r=discover(a.verge_dir);write(a.output/'inventory.json',r)
             r={k:r[k] for k in ('schema','host','dependencies','phone','networkChanged','fullyVerified')}
