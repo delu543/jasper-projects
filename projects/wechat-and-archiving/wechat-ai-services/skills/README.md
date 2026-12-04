@@ -10,6 +10,7 @@ Skill 告诉 Codex 如何使用完整仓库；它本身不包含全部运行代�
 | 在用户自己的 Mac 上扫描本机微信数据库 | [wechat-local-export](../wechat-local-export/portable_skill/skills/wechat-local-export/SKILL.md) | 按聊天与时间扫描、导出；先读 [GUIDE.md](../wechat-local-export/GUIDE.md) |
 | 本机扫描的一次性初始化 | [wechat-local-export-setup](../wechat-local-export/portable_skill/skills/wechat-local-export-setup/SKILL.md) | 仅用户显式调用 `$wechat-local-export-setup` |
 | 链接或本地媒体转音频 | [媒体转 MP3](wechat-ai-media/SKILL.md) | 经验证的 MP3 |
+| 已打开的视频号分享链接存成 MP4 | [视频号视频下载](../docs/channels-video-download.md) | 解密后的 MP4；证书和系统代理单独授权 |
 | 整理账号直播回放 | [直播转 Word](wechat-ai-replay-word/SKILL.md) | 一份完整账号 Word 与进度面板 |
 | 本地课程音视频转录 | [课程合集](wechat-ai-courses/SKILL.md) | 每合集完整 Word |
 | 归档公众号可见文章 | [公众号文章](wechat-ai-articles/SKILL.md) | 本地文章档案与 Word |

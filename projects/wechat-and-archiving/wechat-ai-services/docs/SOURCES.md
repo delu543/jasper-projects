@@ -29,3 +29,7 @@ Word builder 摘要变化会拒绝覆盖旧输出，需使用新候选路径并�
 ## 2026-11-15 WeChatLocalExport 0.3.0-dev.1 源码
 
 `wechat-local-export/` 收入已脱敏的 WeChatLocalExport `0.3.0-dev.1` 源码包，供其他 AI 代理按 [GUIDE.md](../wechat-local-export/GUIDE.md) 在用户自己的 Mac 上重建数据库扫描与导出。包内容包含在线刷新、日报 `daily-digest`、快照保留和发送者显示名解析，测试夹具为合成数据。包内没有 LICENSE，许可尚未决定，因此本目录不新增许可文件。固定来源是源码包 `wechat-local-export-src-0.3.0`，sha256 `3bfbfb86ec2fce67ba22278a2a3c0662cdebee07dc21a865911c5deedb4fc73c`。套件已融合的聊天引擎仍是 `components/chat`。
+
+## 2026-11-28 视频号 MP4
+
+[视频号视频下载](channels-video-download.md) 使用 [ltaoo/wx_channels_download](https://github.com/ltaoo/wx_channels_download) 发布 `v261123` 的 `wx_video_download`。该发布的许可证是 MIT 加 Commons Clause。本仓库只收录说明和 macOS 包装脚本，不收录该程序的源码或二进制。安装时核对发布目录中的 `wx_video_download_v261123_checksums.txt`。darwin_arm64 压缩包 SHA256 为 `8a110cd95f3eb36d12a9820d04fe0e63722662ddd097973bfb547f9589c2013a`，darwin_x86_64 为 `d721c882631eb96a92c1bf13546f91196643a49575788cfa53f48510b77a2296`。接口字段对照的是该标签下的 `internal/adapter/wxchannels/routes.go`、`internal/services/download_task.go` 和 `internal/database/model/download_task.go`。

@@ -11,5 +11,6 @@
 | 源码能怎样使用和再分发 | [许可范围](LICENSE_SCOPE.md) |
 | 源码来自哪里、做过哪些适配 | [来源记录](SOURCES.md) |
 | 哪些检查真正做过、哪些仍待实机验收 | [验证记录](VALIDATION.md) |
+| 把已打开的视频号分享链接存成 MP4 | [视频号视频下载](channels-video-download.md) |
 
 操作参数由对应 [Skill](../skills/README.md) 说明；程序入口是仓库根目录的 [wechat_ai.py](../wechat_ai.py)。

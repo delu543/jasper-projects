@@ -8,6 +8,7 @@
 - **直播回放：** 本地转写并合成一份完整账号 Word；[目录接入与验收](../skills/wechat-ai-replay-word/SKILL.md)仅 Apple Silicon 开发预览。
 - **课程合集：** 本地素材按课转写，保留讲义，每合集生成 Word；[课程 Skill](../skills/wechat-ai-courses/SKILL.md)为 Apple Silicon 开发预览。
 - **媒体音频：** 有权处理的链接或文件转 MP3 并验证；[媒体 Skill](../skills/wechat-ai-media/SKILL.md)支持 macOS / Windows，来源链路需分别验收。
+- **视频号 MP4：** 桌面微信里已经打开的视频号页面，经固定版本的本地代理取出分享链接对应的视频并解密保存。[说明与脚本](channels-video-download.md)只覆盖 macOS。证书和系统代理要单独授权，用完按备份恢复。仓库不附带第三方二进制。
 
 [首次使用](FIRST_RUN.md) · [本机验证记录](VALIDATION.md)
 
@@ -20,6 +21,7 @@
 | SILK 顺序合并、完整解码、严格 MP4 | active | chat direct-voice-mp4 | Swift/媒体自检；Windows 实机待验收 |
 | 当前账号绑定、快照、显式初始化 | active | 独立 setup Skill | 不在本轮读取账号或初始化 |
 | 链接分类、公共网页/媒体下载与 MP3 | active | media run/convert-file/verify | 本地真实转码；外站逐平台另验收 |
+| 视频号分享链接保存为 MP4 | experimental | `scripts/channels_video.py` | macOS；微信 4.2.0 与下载器 v261123 有一次实机记录。证书、系统代理和恢复单独授权。不读聊天库 |
 | Windows 手动播放接力 | experimental | media --manual-playback | 源码保留；微信构建/运行目录需实机 |
 | 视频号目录分页、临时接入、回滚 | experimental | replay prepare/capture | Apple Silicon 原型；本轮未改 CA/代理 |
 | Range 音轨、时长证据、重试熔断 | active | replay batch | 本机回归；真实 CDN/账号需授权 |
