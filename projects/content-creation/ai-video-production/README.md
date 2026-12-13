@@ -1,10 +1,21 @@
-# AI 视频制作
+<a id="ai-视频制作"></a>
+
+# <picture><img src="docs/art/cover.svg" width="100%" alt="AI 视频制作"></picture>
+
+用真实素材、旁白、字幕与音乐，制作历史、科技、纪录或品牌短片。
+
+[使用与安装](https://github.com/delu543/jasper-projects/blob/main/docs/getting-started.md#ai-video-production)　·　[返回 Jasper Project](https://github.com/delu543/jasper-projects#readme)
+
+<details>
+<summary><strong>制作方式与 0.2.0 版能力范围</strong></summary>
 
 **从一句视频需求，推进到可以播放的成片。**
 
 这是一套面向 Codex 的真实素材视频制作 Skill 与工程工具。适用于历史、科技科普、纪录短片、品牌和产品宣传：用事实与具体影像讲清内容，用自然人声、合理的音乐与镜头衔接形成完整观看体验。
 
 **当前版本：0.2.0。** 已沉淀制作规范，并提供可运行的本地工程、字幕、混音、剪辑和验收工具。研究、素材语义判断与艺术决策由 Agent 执行；需要可用的网页能力、经授权的配音服务及真实素材。它不会仅凭一个 CLI 自动替你完成事实研究，也不承诺主观“完美”。
+
+</details>
 
 ## 快速使用
 

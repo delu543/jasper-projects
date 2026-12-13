@@ -1,12 +1,21 @@
-# Claude 网络住宅 IP 配置规则
+<a id="claude-网络住宅-ip-配置规则"></a>
+
+# <picture><img src="docs/art/cover.svg" width="100%" alt="Claude 网络住宅 IP 配置规则"></picture>
 
 **让本地 Codex 先识别环境，再按流量用途配置代理。** 支持一个或多个节点来源，不要求恰好两份订阅，也不要求一定购买住宅套餐。仓库名称保留；住宅只是用户可以选择的一种 Claude 出口，不是节点质量证明。
 
+[使用与安装](https://github.com/delu543/jasper-projects/blob/main/docs/getting-started.md#claude-residential-ip-rules)　·　[返回 Jasper Project](https://github.com/delu543/jasper-projects#readme)
+
 入口：[完整通用提示词](docs/UNIVERSAL-PROMPT.md) · [通用实施流程](docs/UNIVERSAL.md) · [DNS / WebRTC](docs/LEAK-PROTECTION.md)。这里只发布策略与工具，不提供节点、凭据，不保证账号不被停用。
+
+<details>
+<summary><strong>Mac 专用选项与当前维护位置</strong></summary>
 
 已配置固定节点的 Mac 可选用[macOS Claude 专用 HTTPS 本机解析](docs/LOCAL-DNS.md)，配套提供[可安装的 Codex Skill](skills/claude-residential-dns/SKILL.md)。
 
 当前维护位置是 [`delu543/jasper-projects` 的本目录](https://github.com/delu543/jasper-projects/tree/main/projects/networking/claude-residential-ip-rules)，所有下方命令均在本目录执行。[获取最新版](../../../docs/getting-started.md#claude-residential-ip-rules) · [已有配置如何安全更新](docs/MAINTENANCE.md)。旧独立仓库与 `history/*` 分支仅用于追溯，不是更新通道。
+
+</details>
 
 ## 分流原则
 

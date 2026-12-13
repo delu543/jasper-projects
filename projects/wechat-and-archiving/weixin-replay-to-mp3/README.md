@@ -1,8 +1,17 @@
-# 直播 / 视频链接转 MP3（Codex 工具）
+<a id="直播--视频链接转-mp3codex-工具"></a>
+
+# <picture><img src="docs/art/cover.svg" width="100%" alt="直播 / 视频链接转 MP3（Codex 工具）"></picture>
+
+把有权访问的链接交给 Codex，在本机提取 MP3，并检查音频是否完整。
+
+[使用与安装](https://github.com/delu543/jasper-projects/blob/main/docs/getting-started.md#weixin-replay-to-mp3)　·　[返回 Jasper Project](https://github.com/delu543/jasper-projects#readme)
 
 把本人有权访问的视频号、小红书、YouTube、X/Twitter、课程或直接媒体链接交给 Codex，
 自动识别平台、下载并验证完整媒体，最后导出 MP3。其他公开网页媒体也会走通用提取器
 尝试；需要登录、订阅、地区许可或 DRM 的内容不会绕过限制。
+
+<details>
+<summary><strong>本地存储方式与各平台的差异</strong></summary>
 
 这是一个“把 Codex 对话当作产品界面”的本地工具，不生成文字稿，也不要求用户学习
 命令行。项目没有共享服务器：链接处理、断点续传、转码、校验和运行状态都保存在当前
@@ -13,7 +22,7 @@
 - 只有视频号需要微信入口：macOS 可走受保护的 `文件传输助手` 自动链路；Windows 没有
   可靠微信界面适配时，由用户完成一次明确的发送、打开和播放。
 
-使用界面就是一个 Codex 对话窗口，不需要另外学习命令行。
+</details>
 
 ## 第一次使用（macOS / Windows）
 

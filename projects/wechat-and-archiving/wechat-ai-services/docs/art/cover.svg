@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 272" width="1200" height="272" role="img">
+<title>微信 AI 服务</title>
+<rect width="1200" height="272" fill="#133a34"/>
+<g transform="translate(78 68)" opacity="1">
+<g transform="rotate(0)" opacity="1">
+<path d="M0 0 Q-3 -17 14 -14 Q17 3 0 0" fill="#e89662"/>
+</g>
+<g transform="rotate(90)" opacity="1">
+<path d="M0 0 Q-3 -17 14 -14 Q17 3 0 0" fill="#e89662"/>
+</g>
+<g transform="rotate(180)" opacity="1">
+<path d="M0 0 Q-3 -17 14 -14 Q17 3 0 0" fill="#e89662"/>
+</g>
+<g transform="rotate(270)" opacity="1">
+<path d="M0 0 Q-3 -17 14 -14 Q17 3 0 0" fill="#e89662"/>
+</g>
+<ellipse cx="0" cy="0" rx="3" ry="3" fill="#133a34" stroke="none" stroke-width="0" opacity="1"/>
+</g>
+<text x="110" y="75" font-size="20" font-family="Helvetica Neue, Arial, sans-serif" fill="#fff3d9" font-weight="500" letter-spacing="3.7">JASPER   /   WECHAT  WORKFLOWS</text>
+<text x="60" y="187" font-size="85" font-family="Songti SC, STSong, Noto Serif CJK SC, SimSun, serif" fill="#fff3d9" font-weight="700" letter-spacing="2">微信 AI 服务</text>
+<path d="M66 226H176" fill="none" stroke="#e89662" stroke-width="3"/>
+<path d="M176 226H570" fill="none" stroke="#d0ba82" stroke-width="1" opacity="0.66"/>
+<g transform="translate(966 136)" opacity="1">
+<ellipse cx="6" cy="0" rx="112" ry="112" fill="#274f43" stroke="none" stroke-width="0" opacity="1"/>
+<ellipse cx="6" cy="0" rx="118" ry="118" fill="none" stroke="#8ca88c" stroke-width="1" opacity="1"/>
+<g transform="translate(-20 12)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<g transform="translate(-16 7)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<g transform="translate(-12 2)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<g transform="translate(-8 -3)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<g transform="translate(-4 -8)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<g transform="translate(0 -13)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<g transform="translate(4 -18)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<g transform="translate(8 -23)" opacity="1">
+<path d="M-134 -61H47Q70 -61 70 -38V28Q70 49 48 49H-68L-105 76L-100 49H-135Q-158 49 -158 27V-38Q-158 -61 -134 -61Z" fill="#133a34" stroke="#fff3d9" stroke-width="1.9"/>
+</g>
+<path d="M-111 -53h130" fill="none" stroke="#8ca88c" stroke-width="3"/>
+<path d="M-111 -34h130" fill="none" stroke="#8ca88c" stroke-width="3"/>
+<path d="M-111 -15h74" fill="none" stroke="#8ca88c" stroke-width="3"/>
+<path d="M20 -15H138Q160 -15 160 7V59Q160 78 140 78H129L135 100L103 78H20Q-2 78 -2 58V7Q-2 -15 20 -15Z" fill="#e89662" stroke="#133a34" stroke-width="3"/>
+<ellipse cx="44" cy="32" rx="7" ry="7" fill="#133a34" stroke="none" stroke-width="0" opacity="1"/>
+<ellipse cx="78" cy="32" rx="7" ry="7" fill="#133a34" stroke="none" stroke-width="0" opacity="1"/>
+<ellipse cx="112" cy="32" rx="7" ry="7" fill="#133a34" stroke="none" stroke-width="0" opacity="1"/>
+<g transform="translate(143 -72) scale(16)" opacity="1">
+<path d="M0 -1 Q.035 -.045 1 0 Q.045 .045 0 1 Q-.045 .045 -1 0 Q-.045 -.045 0 -1" fill="#d0ba82"/>
+</g>
+</g>
+</svg>

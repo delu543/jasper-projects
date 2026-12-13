@@ -10,8 +10,8 @@
 <a id="content-creation"></a><a id="影像制作"></a>
 
 - **[口播与 Vlog 剪辑](https://github.com/delu543/claude-video-edit)**　真人素材剪成竖屏短片，配字幕、混音。
-- **[AI 视频制作](docs/getting-started.md#ai-video-production)**　从脚本、实拍和配音做出知识短片。
-- **[数字人工作流](docs/getting-started.md#digital-human-workflow)**　用已授权的形象和声音制作口播。
+- **[AI 视频制作](projects/content-creation/ai-video-production/README.md)**　从脚本、实拍和配音做出知识短片。
+- **[数字人工作流](projects/content-creation/digital-human-workflow/README.md)**　用已授权的形象和声音制作口播。
 
 </details>
 
@@ -21,8 +21,8 @@
 <a id="wechat-and-archiving"></a><a id="微信与媒体"></a>
 
 - **[微信本地导出](https://github.com/delu543/wechat-local-export)**　在本机整理会话、附件和每日摘要。
-- **[微信 AI 服务](docs/getting-started.md#wechat-ai-services)**　把文章和回放整理成带时间戳的文稿。
-- **[链接与回放转 MP3](docs/getting-started.md#weixin-replay-to-mp3)**　提取音频，检查时长和完整性。
+- **[微信 AI 服务](projects/wechat-and-archiving/wechat-ai-services/README.md)**　把文章和回放整理成带时间戳的文稿。
+- **[链接与回放转 MP3](projects/wechat-and-archiving/weixin-replay-to-mp3/README.md)**　提取音频，检查时长和完整性。
 
 </details>
 
@@ -41,7 +41,7 @@
 <a id="developer-tools"></a><a id="开发工具"></a>
 
 - **[AI Development OS](https://github.com/delu543/ai-development-os)**　审查代码，分批修复并复验。
-- **[项目开发观测台](docs/getting-started.md#project-observatory)**　跟踪需求、进度与验收记录。
+- **[项目开发观测台](projects/developer-tools/project-observatory/README.md)**　跟踪需求、进度与验收记录。
 
 </details>
 
@@ -50,7 +50,7 @@
 
 <a id="networking"></a><a id="网络配置"></a>
 
-- **[Claude 网络配置规则](docs/getting-started.md#claude-residential-ip-rules)**　核对配置，查看恢复方法。
+- **[Claude 网络配置规则](projects/networking/claude-residential-ip-rules/README.md)**　核对配置，查看恢复方法。
 
 </details>
 

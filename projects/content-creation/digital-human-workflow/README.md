@@ -1,10 +1,17 @@
-# 数字人工作流
+<a id="数字人工作流"></a>
 
-**把文案变成本人的全数字人视频，独立完成字幕、视频插片、镜头和混音，并交付成片与可编辑素材。**
+# <picture><img src="docs/art/cover.svg" width="100%" alt="数字人工作流"></picture>
 
-Codex 负责理解文案、分镜与执行，MiniMax 负责用户自己的声音，HeyGen 负责干净数字人口播。字幕从实际声音对齐，默认由 Hyperframes 独立后期并直接导出成片。默认中文、9:16、1080×1920，目标约五分钟；实际时长由配音决定。
+用自己的形象和声音录制数字人口播，交付带字幕和混音的成片及可编辑素材。
+
+[使用与安装](https://github.com/delu543/jasper-projects/blob/main/docs/getting-started.md#digital-human-workflow)　·　[返回 Jasper Project](https://github.com/delu543/jasper-projects#readme)
 
 这是可安装的通用工作流与 Codex Skill，不包含作者账号、录音、私人文案、形象、密钥或个人配置。每位用户在自己的电脑保存自己的素材与账户设置。
+
+<details>
+<summary><strong>制作工具与 v0.6 新功能</strong></summary>
+
+Codex 负责理解文案、分镜与执行，MiniMax 负责用户自己的声音，HeyGen 负责干净数字人口播。字幕从实际声音对齐，默认由 Hyperframes 独立后期并直接导出成片。默认中文、9:16、1080×1920，目标约五分钟；实际时长由配音决定。
 
 代码与工作流版本 **v0.6.0**：将广告片的双语字幕、人物头部取景、源音频同步、摄影与材料设计、GPT生图/图生图、真实插片、音乐和限时短版整理为可选流程，并新增本地字幕生成器、时间映射审计和取景规划器。保留独立自动剪辑，不恢复已经移除的桌面编辑器专用集成。人物外观、语言、画幅、音色、风格和套餐取决于每位用户，公共仓库不包含作者的任何私人媒体。详见 [更新记录](CHANGELOG.md) 与 [广告片升级说明](docs/ADVERTISING-UPGRADE.md)。
 
@@ -20,6 +27,8 @@ Codex 负责理解文案、分镜与执行，MiniMax 负责用户自己的声音
 | 完整视频导出 | 可从认可成片混剪严格限时短版，保持完整句与声画映射，核验实际文件时长 |
 
 新能力既有可执行脚本，也有需要Codex审美判断和实际工具的步骤；不是升级版本号就能保证任意素材都达到广告片质量。详见 [执行方法](skills/digital-human-workflow/references/advertising.md) 和 [验证边界](docs/VALIDATION.md)。
+
+</details>
 
 ## 给第一次使用的人
 

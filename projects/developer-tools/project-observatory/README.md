@@ -1,6 +1,10 @@
-# Project Observatory · 项目开发观测台
+<a id="project-observatory--项目开发观测台"></a>
 
-一个项目，一份目标与验收状态，一个本地面板。把项目全景开发面板与原进度观测台融合：目标、开发阶段、问题、任务职责、Git 与验收证据在同一处维护。
+# <picture><img src="docs/art/cover.svg" width="100%" alt="Project Observatory · 项目开发观测台"></picture>
+
+在一个本地面板里查看项目目标、开发进度、待办问题与验收证据。
+
+[使用与安装](https://github.com/delu543/jasper-projects/blob/main/docs/getting-started.md#project-observatory)　·　[返回 Jasper Project](https://github.com/delu543/jasper-projects#readme)
 
 不把代码活动自动记作完成。代码验收必须关联当前干净提交、证据与验证环境；旧证据保留，但版本变化后显示待复核。
 

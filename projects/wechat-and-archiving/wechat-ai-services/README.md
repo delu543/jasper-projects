@@ -1,6 +1,13 @@
-# 微信 AI 服务
+<a id="微信-ai-服务"></a>
 
-WeChat AI Services. 这是合集中的一个项目：把本机微信数据库扫描、聊天导出、公众号文章、回放、课程和媒体转音频放在同一份说明里。Codex、Claude 和只读本仓库的助手使用同一份入口。
+# <picture><img src="docs/art/cover.svg" width="100%" alt="微信 AI 服务"></picture>
+
+用同一个入口查找微信本地整理、公众号文章、回放和课程处理工具。Codex、Claude 和只读助手都可以从这里开始。
+
+[使用与安装](https://github.com/delu543/jasper-projects/blob/main/docs/getting-started.md#wechat-ai-services)　·　[返回 Jasper Project](https://github.com/delu543/jasper-projects#readme)
+
+<details>
+<summary><strong>查看各组件的用途与位置</strong></summary>
 
 ## 项目组成
 
@@ -16,6 +23,8 @@ WeChat AI Services. 这是合集中的一个项目：把本机微信数据库扫
 GUIDE 里的「本仓库」就是 `wechat-local-export/` 这个目录。安装检查用 [scripts/codex_bootstrap.sh](wechat-local-export/scripts/codex_bootstrap.sh)。工具链自己的代理说明是 [AGENTS.md](wechat-local-export/AGENTS.md)。
 
 The Mac WeChat DB scan/export toolchain lives in [wechat-local-export/](wechat-local-export/). Other agents start at [GUIDE.md](wechat-local-export/GUIDE.md). Suite tasks still start at `python3 wechat_ai.py`.
+
+</details>
 
 ## 先选你要的结果
 
