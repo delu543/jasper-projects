@@ -3,8 +3,8 @@ import html
 import json
 import re
 from pathlib import PurePosixPath
-from .production_audit import number, records
-from .storage import WorkflowError
+from ..checks.production_audit import number, records
+from ..storage import WorkflowError
 
 
 def local_path(value):

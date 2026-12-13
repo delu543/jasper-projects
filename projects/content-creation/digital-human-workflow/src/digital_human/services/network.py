@@ -6,7 +6,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import urljoin, urlparse
 import requests
-from .storage import WorkflowError
+from ..storage import WorkflowError
 
 class ProviderError(WorkflowError):
     pass

@@ -4,7 +4,8 @@ import argparse
 import json
 from pathlib import Path
 import shutil
-from digital_human import caption_design, framing, media
+from digital_human.timeline import caption_design, framing
+from digital_human import media
 from digital_human.storage import ROOT, WorkflowError
 
 

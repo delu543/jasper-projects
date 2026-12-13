@@ -1,11 +1,11 @@
 """Reserve estimated spend before submission; never retry ambiguous paid calls."""
 from datetime import datetime, timezone
 import math
-from .storage import WorkflowError, digest, now
+from ..storage import WorkflowError, digest, now
 
 def require_consent(job, services, cloning=False):
     saved, current = job.profile(), job.workspace.profile()
-    from .config import OPTIONAL
+    from ..config import OPTIONAL
     for provider in ['minimax', 'heygen']:
         defaults = {key: None for key in OPTIONAL.get(provider, set())}
         if {**defaults, **saved[provider]} != {**defaults, **current[provider]}:

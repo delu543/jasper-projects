@@ -1,8 +1,8 @@
 """Plan a stable square crop from observed head bounds, without face reshaping."""
 import math
 from statistics import median
-from .production_audit import number
-from .storage import WorkflowError
+from ..checks.production_audit import number
+from ..storage import WorkflowError
 
 
 def plan_crop(value):

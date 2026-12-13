@@ -2,9 +2,9 @@
 import os
 import shutil
 from pathlib import Path
-from . import media
-from .config import credential
-from .storage import ROOT, WorkflowError
+from .. import media
+from ..config import credential
+from ..storage import ROOT, WorkflowError
 
 def doctor(workspace, online=False):
     p=workspace.profile();pending=[];local={}
@@ -34,7 +34,7 @@ def doctor(workspace, online=False):
         'configuration_ready':not pending,'production_quality_guaranteed':False,'online_checks':{}}
     if online:
         if keys['minimax']:
-            from .providers.minimax import MiniMax
+            from ..providers.minimax import MiniMax
             data=MiniMax(workspace,p).voices()
             result['online_checks']['minimax']='authenticated'
             if p['minimax']['voice_id']:
@@ -44,7 +44,7 @@ def doctor(workspace, online=False):
                     return False
                 result['online_checks']['voice_visible']=contains(data)
         if p['heygen']['transport']=='api' and keys['heygen']:
-            from .providers.heygen import HeyGen
+            from ..providers.heygen import HeyGen
             HeyGen(workspace,p).me();result['online_checks']['heygen']='authenticated'
         elif p['heygen']['transport']=='mcp':
             result['online_checks']['heygen']='Codex must call official get_current_user and verify the selected look; no API fallback'

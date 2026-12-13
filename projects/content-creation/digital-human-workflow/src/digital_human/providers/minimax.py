@@ -1,6 +1,6 @@
 """MiniMax official HTTP API. Model/voice/region are per-user configuration."""
 from ..config import HOSTS, credential
-from ..network import Client
+from ..services.network import Client
 from ..storage import WorkflowError
 
 class MiniMax:

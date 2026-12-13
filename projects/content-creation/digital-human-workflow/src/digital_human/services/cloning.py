@@ -1,11 +1,11 @@
 """Optional one-time voice setup with independent explicit consent and receipts."""
 from pathlib import Path
-from . import media
+from .. import media
 from .budget import quote, require_consent, reserve, settle, unresolved, check_budget
-from .cloud import speech
+from ..cloud import speech
 from .network import download
-from .providers.minimax import MiniMax
-from .storage import WorkflowError, file_hash, read, write
+from ..providers.minimax import MiniMax
+from ..storage import WorkflowError, file_hash, read, write
 
 def clone_voice(job, sample, provider=None):
     p=require_consent(job,['minimax'],cloning=True)

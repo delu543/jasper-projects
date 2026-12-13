@@ -1,7 +1,7 @@
 """HeyGen v3 API adapter; membership OAuth is handled by the Codex MCP bridge."""
 from urllib.parse import quote
 from ..config import credential
-from ..network import Client
+from ..services.network import Client
 from ..storage import WorkflowError
 
 def avatar_payload(profile, audio_asset_id, job_id, mcp=False):

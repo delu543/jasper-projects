@@ -1,8 +1,8 @@
 """Paid boundaries and recovery from saved receipts; no implicit submission retry."""
 import os
-from .budget import quote, reserve, settle, unresolved, require_consent, check_budget
+from .services.budget import quote, reserve, settle, unresolved, require_consent, check_budget
 from . import media, quality
-from .network import download
+from .services.network import download
 from .storage import WorkflowError, read, write
 from .providers.minimax import MiniMax
 from .providers.heygen import HeyGen, avatar_payload

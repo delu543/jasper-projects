@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 from digital_human import editing
-from digital_human.edit_timeline import compile_plan, SCHEMA
+from digital_human.timeline.edit_timeline import compile_plan, SCHEMA
 from digital_human.storage import Workspace, WorkflowError, file_hash, write
 
 FMT={'width':1080,'height':1920,'fps':25}
@@ -93,7 +93,7 @@ class RevisionTests(unittest.TestCase):
         root=self.job.path/'test-runtime'
         for name in ['templates/assets/NotoSansCJKsc-Regular.otf','templates/assets/OFL.txt','node_modules/gsap/dist/gsap.min.js']:
             p=root/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_text('synthetic unit dependency; not executed')
-        with patch('digital_human.edit_hyperframes.ROOT',root):editing.compose(child)
+        with patch('digital_human.timeline.edit_hyperframes.ROOT',root):editing.compose(child)
         text=child.artifact('composition').read_text(encoding='utf-8')
         self.assertIn('muted playsinline',text);self.assertIn('data-media-start=',text)
         self.assertIn('第一句。',text);self.assertEqual(child.artifact('avatar').read_bytes(),b'avatar')

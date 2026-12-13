@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import time
 import psutil
-from .storage import WorkflowError
+from ..storage import WorkflowError
 
 
 def _remember(owned):

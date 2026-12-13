@@ -5,7 +5,7 @@ import re
 import shutil
 from . import media
 from .alignment import srt
-from .edit_timeline import compile_plan, require
+from .timeline.edit_timeline import compile_plan, require
 from .storage import Job, WorkflowError, file_hash, now, read, write, within
 
 def describe(path, kind):
@@ -90,5 +90,5 @@ def build(job, plan, name):
             'cloud_calls':0,'next':'edit-compose, edit-render, edit-verify, then review and deliver'}
 
 def compose(child):
-    from .edit_hyperframes import compose as render_project
+    from .timeline.edit_hyperframes import compose as render_project
     return render_project(child)

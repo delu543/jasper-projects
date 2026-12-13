@@ -7,7 +7,7 @@ from unittest.mock import patch
 from digital_human import cloud, quality, runner
 from digital_human.cli import parser, execute
 from digital_human.config import configure, validate
-from digital_human.budget import require_consent
+from digital_human.services.budget import require_consent
 from digital_human.storage import Workspace, WorkflowError, read, write, file_hash
 from digital_human.providers.heygen import avatar_payload
 from digital_human.providers.minimax import MiniMax
@@ -40,7 +40,7 @@ class QualityTests(unittest.TestCase):
 
     def test_direct_upload_also_requires_review(self):
         args=parser().parse_args(['--workspace',str(self.w.path),'put-upload',self.job.path.name,'--receipt','unused.json'])
-        with patch('digital_human.network.put_presigned') as upload:
+        with patch('digital_human.services.network.put_presigned') as upload:
             with self.assertRaises(WorkflowError):execute(args)
             upload.assert_not_called()
 
@@ -60,7 +60,7 @@ class QualityTests(unittest.TestCase):
         ready_avatar(self.job)
         configure(self.w,{'authorization':{'max_usd_per_job':.001}})
         args=parser().parse_args(['--workspace',str(self.w.path),'put-upload',self.job.path.name,'--receipt','unused.json'])
-        with patch('digital_human.network.put_presigned') as upload:
+        with patch('digital_human.services.network.put_presigned') as upload:
             with self.assertRaises(WorkflowError):execute(args)
             upload.assert_not_called()
 

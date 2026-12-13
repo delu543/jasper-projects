@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from digital_human.storage import Workspace, WorkflowError, lock, read
 from digital_human.config import configure, save_credential, credential
-from digital_human.budget import reserve, quote
+from digital_human.services.budget import reserve, quote
 
 def ready(workspace, mode='api', cap=20):
     workspace.initialize()

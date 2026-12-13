@@ -2,7 +2,7 @@
 import math
 import re
 from .coverage import subtract, union
-from .storage import WorkflowError
+from ..storage import WorkflowError
 
 
 def number(value, name, minimum=0):

@@ -2,7 +2,7 @@
 from copy import deepcopy
 import math
 import re
-from .storage import WorkflowError
+from ..storage import WorkflowError
 
 SCHEMA = 'digital-human-edit/v1'
 CHANNELS = {'x': (-1, 1), 'y': (-1, 1), 'scale': (.05, 5),

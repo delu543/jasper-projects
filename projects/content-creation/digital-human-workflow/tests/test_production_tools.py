@@ -6,9 +6,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from digital_human.caption_design import build
-from digital_human.framing import plan_crop
-from digital_human.production_audit import audit
+from digital_human.timeline.caption_design import build
+from digital_human.timeline.framing import plan_crop
+from digital_human.checks.production_audit import audit
 from digital_human.storage import ROOT, WorkflowError
 
 

@@ -10,7 +10,7 @@ import unittest
 from unittest.mock import patch
 from digital_human import export_worker as ew
 from digital_human.storage import WorkflowError, Workspace, file_hash, write
-from digital_human.processes import check_report
+from digital_human.services.processes import check_report
 
 
 class ExportRecoveryTests(unittest.TestCase):

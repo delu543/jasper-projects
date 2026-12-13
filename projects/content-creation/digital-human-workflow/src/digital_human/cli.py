@@ -69,7 +69,7 @@ def execute(args):
     w=Workspace(args.workspace)
     if args.command=='init': return w.initialize()
     if args.command=='doctor':
-        from .doctor import doctor
+        from .checks.doctor import doctor
         return doctor(w,args.online)
     if args.command=='configure': return configure(w,read(args.file))
     if args.command=='revoke-baseline': return quality.revoke_baseline(w,args.baseline,args.reason)
@@ -124,8 +124,8 @@ def execute_job(job,args):
     if c=='record-remote': return cloud.record_remote(job,args.video_id,args.asset_id)
     if c=='receive': return cloud.receive_avatar(job,read(args.receipt))
     if c=='put-upload':
-        from .budget import require_consent, quote, check_budget
-        from .network import put_presigned
+        from .services.budget import require_consent, quote, check_budget
+        from .services.network import put_presigned
         current = require_consent(job,['heygen'])
         quality.require_avatar_ready(job)
         if 'avatar' in job.load()['operations']:
@@ -139,7 +139,7 @@ def execute_job(job,args):
         if not args.voice and not args.avatar: raise WorkflowError('至少提供 voice 或 avatar')
         return {kind:str(media.import_media(job,kind,path)) for kind,path in [('voice',args.voice),('avatar',args.avatar)] if path}
     if c=='clone-voice':
-        from .cloning import clone_voice
+        from .services.cloning import clone_voice
         return clone_voice(job,args.sample)
     if c=='frames': return media.frame(job)
     if c=='align': return alignment.align(job,args.transcript,args.model)

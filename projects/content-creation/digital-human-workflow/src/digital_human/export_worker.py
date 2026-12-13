@@ -7,7 +7,7 @@ import sys
 import time
 from .storage import ROOT, WorkflowError, digest, file_hash, read, write, within
 from .media import binary, probe
-from .processes import run_logged, check_report
+from .services.processes import run_logged, check_report
 
 
 def fingerprint(project):

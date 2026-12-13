@@ -1,6 +1,6 @@
 """Plan paid presenter coverage from acoustic windows; no network or generation."""
 import math
-from .storage import WorkflowError
+from ..storage import WorkflowError
 
 
 def samples(value, rate):

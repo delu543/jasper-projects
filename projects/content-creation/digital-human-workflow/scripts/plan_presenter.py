@@ -3,7 +3,7 @@
 import argparse
 import json
 from pathlib import Path
-from digital_human.coverage import plan
+from digital_human.checks.coverage import plan
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)

@@ -2,7 +2,7 @@
 import html
 import json
 import shutil
-from .storage import ROOT, WorkflowError, read, write
+from ..storage import ROOT, WorkflowError, read, write
 
 def compose(job):
     if job.artifact('composition'): raise WorkflowError('此修订已有工程；另建修订，不覆盖')

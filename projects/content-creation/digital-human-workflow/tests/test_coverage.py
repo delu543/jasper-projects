@@ -1,6 +1,6 @@
 from copy import deepcopy
 import unittest
-from digital_human.coverage import plan
+from digital_human.checks.coverage import plan
 from digital_human.storage import WorkflowError
 
 BASE = {'duration':30, 'mode':'continuous_pip', 'main_speech':[[0,12],[16,30]],

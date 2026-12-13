@@ -5,7 +5,7 @@ from unittest.mock import patch
 from digital_human.storage import Workspace, WorkflowError, write
 from digital_human import cloud
 from digital_human.config import configure
-from digital_human.network import Client, ProviderError
+from digital_human.services.network import Client, ProviderError
 from test_state_budget import ready
 from quality_fixtures import ready_avatar
 

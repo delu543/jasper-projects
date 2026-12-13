@@ -3,7 +3,8 @@
 import argparse
 import json
 from pathlib import Path
-from digital_human import caption_design, framing, production_audit
+from digital_human.timeline import caption_design, framing
+from digital_human.checks import production_audit
 from digital_human.storage import WorkflowError
 
 
