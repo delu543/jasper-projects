@@ -1,17 +1,33 @@
-<p align="center"><sub>JASPER · PROJECT COLLECTION</sub></p>
+<p align="center"><sub>JASPER · PROJECTS</sub></p>
 
-<h1 align="center">Jasper 的项目分类</h1>
-
-<p align="center">把想法做成实用工具。<br>围绕创作、知识与日常工作，持续构建和分享。</p>
-
-<p align="center"><b>6 个公开项目</b> &nbsp; / &nbsp; <b>4 个主题分类</b></p>
+<a id="jasper-的项目分类"></a>
+<h1 align="center">Jasper 的公开项目</h1>
 
 <p align="center">
-  <a href="docs/getting-started.md"><b>使用与安装 ↗</b></a> &nbsp;&nbsp; · &nbsp;&nbsp;
-  <a href="docs/downloads.md"><b>下载中心 ↗</b></a>
+  <a href="#standalone"><b>4 个独立工具</b></a> &nbsp; · &nbsp;
+  <a href="#collection"><b>6 个合集项目</b></a> &nbsp; · &nbsp;
+  <a href="docs/getting-started.md">合集安装指南</a> &nbsp; · &nbsp;
+  <a href="docs/downloads.md">下载中心</a>
 </p>
 
----
+<a id="standalone"></a>
+
+## 独立工具
+
+点击项目名，在对应仓库查看安装步骤和使用示例。
+
+| 分类 | 项目 | 可以做什么 |
+| --- | --- | --- |
+| 影像制作 | [口播与 Vlog 剪辑](https://github.com/delu543/claude-video-edit) | 从真人素材开始，转录、粗剪、跟踪人脸、配字幕，导出竖屏短片。 |
+| 学习和阅读 | [与君读 · Obsidian 插件](https://github.com/delu543/yujundu-obsidian) | 把读书划线、想法和概念卡同步到桌面端 Obsidian。 |
+| 公开工具 | [微信本地导出](https://github.com/delu543/wechat-local-export) | 按会话和时间段整理本机聊天记录、附件与语音，生成每日摘要。 |
+| 公开工具 | [AI Development OS](https://github.com/delu543/ai-development-os) | 用 Codex 或 Claude Code 审查代码，按优先级修复问题并复验。 |
+
+<a id="collection"></a>
+
+## 合集项目
+
+下面六个项目都在本仓库中。点击「开始使用」可直接查看单个项目的安装方法。
 
 <p align="center">
   <a href="#content-creation">内容创作</a> &nbsp; · &nbsp;
