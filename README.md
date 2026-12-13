@@ -5,7 +5,7 @@
 **10 个公开项目**　点分类展开，再点项目名查看用法。
 
 <details>
-<summary><picture><img src="docs/art/tab-1.svg" width="38" height="38" align="absmiddle" alt="01"></picture>　<strong>影像制作</strong>　3 项　<sub>口播剪辑、知识视频和数字人</sub></summary>
+<summary><picture><img src="docs/art/categories/tab-1.svg" width="38" height="38" align="absmiddle" alt="01"></picture>　<strong>影像制作</strong>　3 项　<sub>口播剪辑、知识视频和数字人</sub></summary>
 
 <a id="content-creation"></a><a id="影像制作"></a>
 
@@ -16,7 +16,7 @@
 </details>
 
 <details>
-<summary><picture><img src="docs/art/tab-2.svg" width="38" height="38" align="absmiddle" alt="02"></picture>　<strong>微信与媒体</strong>　3 项　<sub>聊天记录、文字稿和音频</sub></summary>
+<summary><picture><img src="docs/art/categories/tab-2.svg" width="38" height="38" align="absmiddle" alt="02"></picture>　<strong>微信与媒体</strong>　3 项　<sub>聊天记录、文字稿和音频</sub></summary>
 
 <a id="wechat-and-archiving"></a><a id="微信与媒体"></a>
 
@@ -27,7 +27,7 @@
 </details>
 
 <details>
-<summary><picture><img src="docs/art/tab-3.svg" width="38" height="38" align="absmiddle" alt="03"></picture>　<strong>阅读与笔记</strong>　1 项　<sub>书摘与知识库同步</sub></summary>
+<summary><picture><img src="docs/art/categories/tab-3.svg" width="38" height="38" align="absmiddle" alt="03"></picture>　<strong>阅读与笔记</strong>　1 项　<sub>书摘与知识库同步</sub></summary>
 
 <a id="reading"></a><a id="阅读与笔记"></a>
 
@@ -36,7 +36,7 @@
 </details>
 
 <details>
-<summary><picture><img src="docs/art/tab-4.svg" width="38" height="38" align="absmiddle" alt="04"></picture>　<strong>开发工具</strong>　2 项　<sub>代码审查和项目进度</sub></summary>
+<summary><picture><img src="docs/art/categories/tab-4.svg" width="38" height="38" align="absmiddle" alt="04"></picture>　<strong>开发工具</strong>　2 项　<sub>代码审查和项目进度</sub></summary>
 
 <a id="developer-tools"></a><a id="开发工具"></a>
 
@@ -46,7 +46,7 @@
 </details>
 
 <details>
-<summary><picture><img src="docs/art/tab-5.svg" width="38" height="38" align="absmiddle" alt="05"></picture>　<strong>网络配置</strong>　1 项　<sub>设备规则与恢复</sub></summary>
+<summary><picture><img src="docs/art/categories/tab-5.svg" width="38" height="38" align="absmiddle" alt="05"></picture>　<strong>网络配置</strong>　1 项　<sub>设备规则与恢复</sub></summary>
 
 <a id="networking"></a><a id="网络配置"></a>
 

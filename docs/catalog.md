@@ -32,4 +32,4 @@
 
 ## 来源与维护
 
-[功能与对应关系](INTEGRATION_MAP.md) · [迁移历史](migration.md) · [许可范围](licenses.md) · [仓库协作说明](../AGENTS.md)
+[功能与对应关系](maintenance/INTEGRATION_MAP.md) · [迁移历史](maintenance/migration.md) · [许可范围](licenses.md) · [仓库协作说明](../AGENTS.md)
